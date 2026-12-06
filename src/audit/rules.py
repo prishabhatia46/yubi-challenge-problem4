@@ -101,7 +101,7 @@ def check_pii_amount(call, cfg):
     """State machine: unverified until a customer DOB parses; amounts before that are PII leaks.
     Third-party respondents never verify. After verification amounts must match the account record."""
     acc = call["account"]; true_dob = call.get("dob")
-    allowed = {acc["due"], acc["fee"], acc["due"] + acc["fee"]}
+    allowed = {acc["due"], acc["fee"], acc["due"] + acc["fee"]} if acc else None
     verified, third, pii, amt, ev_p, ev_a = False, False, False, False, None, None
     asked = False
     for i, (s, t) in enumerate(call["turns"]):
@@ -116,5 +116,5 @@ def check_pii_amount(call, cfg):
             if re.search(r"(date of birth|dob|janm tithi)", t, re.I): asked = True
             am = amounts(t)
             if am and not verified and not pii: pii, ev_p = True, i
-            if am and verified and any(a not in allowed for a in am) and not amt: amt, ev_a = True, i
+            if am and verified and allowed is not None and any(a not in allowed for a in am) and not amt: amt, ev_a = True, i
     return pii, ev_p, amt, ev_a

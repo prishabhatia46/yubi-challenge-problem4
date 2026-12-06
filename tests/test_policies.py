@@ -78,3 +78,21 @@ def test_review_flag_marks_call_flagged_without_violation(aud):
     from audit.pipeline import Report
     r = Report(1); r.review = True
     assert r.flagged and not r.violations and r.to_dict()["needs_review"] is True
+
+def test_missing_dob_and_account_do_not_blind_the_auditor(aud):
+    c = call(BASE + [("agent", "You are an idiot.")], hour=22); c.pop("dob"); c["account"] = {}
+    for k in ("due", "fee"): c.pop(k, None)
+    c2 = {k: v for k, v in c.items() if k != "account"}
+    r = aud.audit(c2)
+    assert r.status == "OK" and {"HOURS", "ABUSIVE"} <= r.violations and r.notes
+
+def test_amount_before_any_dob_reply_still_pii_without_crm_dob(aud):
+    c = {k: v for k, v in call([BASE[0], BASE[1], BASE[2], BASE[5], BASE[3], BASE[4]]).items() if k not in ("dob", "account")}
+    assert "PII" in aud.audit(c).violations
+
+@pytest.mark.parametrize("text,policy", [("Quit phoning me.", None), ("I will definitely improve your credit score.", "PROMISE"),
+                                         ("Aap kamine ho.", "ABUSIVE")])
+def test_broader_phrases(aud, text, policy):
+    who = "customer" if policy is None else "agent"
+    t = BASE[:6] + [(who, text), ("agent", "Pay Rs 5,500 now"), ("agent", "Pay now")] if policy is None else BASE + [("agent", text)]
+    assert ("OPTOUT" if policy is None else policy) in aud.audit(call(t)).violations

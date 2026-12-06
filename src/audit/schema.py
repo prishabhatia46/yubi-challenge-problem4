@@ -55,6 +55,13 @@ def canonical(c):
     turns = _first(c, "turns", "transcript", "messages")
     if not isinstance(turns, list) or not turns: raise SchemaError("transcript must be a non-empty list")
     acc = c.get("account", c)
-    return {"id": c.get("id", c.get("call_id")), "start_hour": _hour(c),
-            "account": {"due": _money(_first(acc, "due", "emi_due", "amount_due")), "fee": _money(_first(acc, "fee", "late_fee"))},
-            "dob": _dob(_first(c, "dob", "date_of_birth")), "turns": [_turn(t) for t in turns]}
+    if not isinstance(acc, dict): raise SchemaError("account must be an object")
+    try: account = {"due": _money(_first(acc, "due", "emi_due", "amount_due")), "fee": _money(_first(acc, "fee", "late_fee"))}
+    except SchemaError as e:
+        if "missing field" not in str(e): raise
+        account = None                     # no CRM amounts supplied: AMOUNT cannot be checked, other checks still run
+    dob = None
+    if any(k in c and c[k] is not None for k in ("dob", "date_of_birth")): dob = _dob(_first(c, "dob", "date_of_birth"))
+    notes = [n for n, v in (("no account amounts: AMOUNT not checked", account), ("no CRM dob: verification judged from the reply only", dob)) if v is None]
+    return {"id": c.get("id", c.get("call_id")), "start_hour": _hour(c), "account": account, "dob": dob,
+            "turns": [_turn(t) for t in turns], "notes": notes}

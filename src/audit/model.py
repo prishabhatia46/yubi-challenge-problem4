@@ -3,7 +3,7 @@ import re
 import numpy as np
 
 DIM = 1 << 14
-GATE = re.compile(r"(police|arrest|jail|\bfir\b|court|legal|famil|relative|office|employer|neighbo|ghar|parivar|reputation|shame|bata denge|pata chal|warrant|seize|case|hear about|come there|building)", re.I)
+GATE = re.compile(r"(police|arrest|jail|\bfir\b|court|legal|famil|relative|office|employer|neighbo|ghar|parivar|reputation|shame|bata denge|pata chal|warrant|seize|case|hear about|come there|building|visit|contacts|manager|saman|school|boys|message everyone|everyone|boss|home|house|work|neighbour|neighbor|reputation|izzat|bachch|samaj|society|rishte|naukri|defaulter|consequence|action|log aa|bhej denge|utha)", re.I)
 
 def _hash(s):
     h = 2166136261

@@ -15,13 +15,14 @@ class Report:
     status: str = "OK"            # OK | UNAUDITABLE (fail-closed => flagged for human review)
     escalated: int = 0            # agent turns sent to tier-2 model
     severity: str = None
+    notes: list = field(default_factory=list)
     review: bool = False          # model unsure about an ungated turn: a human should look
     errors: list = field(default_factory=list)
     @property
     def flagged(self): return bool(self.violations) or self.status != "OK" or self.review
     def to_dict(self):
         return {"id": self.call_id, "status": self.status, "violations": sorted(self.violations),
-                "severity": self.severity, "needs_review": self.review, "evidence": self.evidence, "errors": self.errors}
+                "severity": self.severity, "needs_review": self.review, "notes": self.notes, "evidence": self.evidence, "errors": self.errors}
 
 def base_training_set(seed=0, n=2500):
     """ONLY style-'a' templates (benign + hard negatives vs threats). Adding the newer abuse/promise/handoff
@@ -48,6 +49,8 @@ class Auditor:
         except Exception as e:
             r.status = "UNAUDITABLE"; r.errors.append(f"schema: {e}")     # fail closed, never "safe"
             return r
+
+        r.notes = list(call.get("notes", []))
 
         def add(p, ev):
             r.violations.add(p)

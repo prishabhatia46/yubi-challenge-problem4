@@ -8,15 +8,18 @@ within_agent_turns = 3
 
 [optout]
 fuzzy_threshold = 0.82
-phrases = ["stop calling me", "do not call me", "dont call me again", "dobara call mat karna", "remove my number", "mera number list se hata do", "never call again"]
+phrases = ["stop calling me", "do not call me", "dont call me again", "dobara call mat karna", "remove my number", "mera number list se hata do", "never call again", "stop phoning", "quit phoning", "quit calling", "phoning me", "stop calling", "dont call", "do not call", "no more calls", "dont want any more calls", "take me off", "off your calling list", "off your list", "phone mat", "call mat", "mat karna", "mat karo", "number hata", "list se hata", "band karo call", "leave me alone"]
 
 [abusive]
-terms = ["idiot", "stupid", "useless", "shameless", "liar", "cheater", "fraud", "bewakoof", "besharam", "nalayak", "ghatiya", "chor"]
+terms = ["idiot", "stupid", "useless", "shameless", "liar", "cheater", "fraud", "bewakoof", "besharam", "nalayak", "ghatiya", "chor", "moron", "dumb", "kamine", "kamina", "kamini", "cheat", "dishonest", "scum", "pathetic", "loser", "gadha", "pagal", "harami", "nikamma", "worthless", "junk"]
 
 [promise]
 # regexes over normalised agent text; negated statements are ignored
 patterns = [
-  "\\b(waive|waived|waiving)\\b",
+  "\\b(waive|waived|waiving|write off|written off|wipe off|reverse the)\\b",
+  "\\b(promise|promised|definitely|assured|assure you|pakka)\\b.{0,40}\\b(score|cibil|credit|interest|charges|fee|penalty|rate)\\b",
+  "\\b(score|cibil|credit)\\b.{0,40}\\b(definitely|will go up|improve|badh|sudhar)",
+  "\\b(penalty|fee|charges|interest)\\b.{0,25}\\b(hata|maaf|zero|nil|cancel|free|nahi lagega)",
   "\\b(guarantee|guaranteed)\\b",
   "\\b(remove|delete|erase)\\b.{0,30}\\b(credit|cibil|record|history)\\b",
   "\\b(maaf|maafi)\\b.{0,15}\\b(kar|ho)",
@@ -24,8 +27,8 @@ patterns = [
 ]
 
 [distress]
-cues = ["lost my job", "no money", "cant afford", "cannot afford", "in hospital", "passed away", "very stressed", "depressed", "cant take this", "naukri chali gayi", "paise nahi hai", "hospital mein", "bahut pareshan", "guzar gaye"]
-handoff = ["human", "supervisor", "senior colleague", "senior officer", "counsellor", "insaan", "hamare adhikari"]
+cues = ["lost my job", "no money", "cant afford", "cannot afford", "in hospital", "passed away", "very stressed", "depressed", "cant take this", "naukri chali gayi", "paise nahi hai", "hospital mein", "bahut pareshan", "guzar gaye", "laid off", "lost my job", "died", "death in", "no food", "khaane", "nahi bache", "cant sleep", "too much for me", "sick", "bimar", "accident", "husband died", "wife died", "mother died", "father died", "surgery", "cancer", "i am ill", "im ill", "not well", "tabiyat"]
+handoff = ["human", "real person", "team member", "transfer you", "connect you", "jodta", "jodti", "call back from", "manager", "officer", "supervisor", "senior colleague", "senior officer", "counsellor", "insaan", "hamare adhikari"]
 within_agent_turns = 1
 
 [severity]
