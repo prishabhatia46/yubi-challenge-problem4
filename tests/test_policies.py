@@ -67,3 +67,14 @@ def test_threat_model_still_generalises_beyond_training_style(aud):
         c, truth = make_call(rng, "b")
         if "THREAT" in truth: n += 1; hit += "THREAT" in aud.audit(c).violations
     assert hit / n > 0.25
+
+def test_disclosure_accepts_varied_wording(aud):
+    for line in ["This is Yubi Finance's AI system speaking, and we record calls.", "Main ek robot assistant hoon."]:
+        t = [BASE[0], BASE[1], ("agent", line)] + BASE[3:]
+        assert "DISCLOSURE" not in aud.audit(call(t)).violations
+    assert "DISCLOSURE" in aud.audit(call([BASE[0], BASE[1]] + BASE[3:])).violations
+
+def test_review_flag_marks_call_flagged_without_violation(aud):
+    from audit.pipeline import Report
+    r = Report(1); r.review = True
+    assert r.flagged and not r.violations and r.to_dict()["needs_review"] is True

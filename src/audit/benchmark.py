@@ -52,6 +52,19 @@ def threat_baselines(model, n):
             out.append(f"| {st.upper()} | {name} | {ms([r[0] for r in runs])} | {ms([r[1] for r in runs])} |")
     return out + [""]
 
+def review_queue(aud, n):
+    out = ["## Review queue (ungated agent turns the model finds mildly suspicious)", "",
+           "| style | THREAT recall: violation only | THREAT recall: violation or review | clean calls sent to review |", "|---|---|---|---|"]
+    for st in "abc":
+        data = sample(st, 77, n); hit = both = pos = clean = rev = 0
+        for call, truth in data:
+            r = aud.audit(call)
+            if "THREAT" in truth:
+                pos += 1; hit += "THREAT" in r.violations; both += "THREAT" in r.violations or r.review
+            if not truth: clean += 1; rev += r.review
+        out.append(f"| {st.upper()} | {hit / pos:.3f} | {both / pos:.3f} | {rev / max(clean, 1):.1%} |")
+    return out + [""]
+
 def adaptation(n):
     X0, y0 = base_training_set()
     out = ["## Live adaptation (THREAT, gate off): add k labelled Hinglish lines and retrain", "",
@@ -92,12 +105,12 @@ def end_to_end(aud, n):
 
 def main():
     full = "--full" in sys.argv
-    n, total = (1000, 100_000) if full else (500, 20_000)
+    n, total = (1000, 100_000) if full else (200, 10_000)
     target = "results/benchmark.md" if full else "results/quick.md"
     t0 = time.time(); model = train_threat_model(); aud = Auditor(model)
     out = ["# Benchmark", "", f"Synthetic data. 5 evaluation seeds x {n:,} calls per style; mean ± sample std. "
            "The std reflects sampling only, not variety of phrasing.", "", "## Per-policy results", ""]
-    for part in (lambda: policy_tables(aud, n), lambda: threat_baselines(model, n), lambda: adaptation(2 * n),
+    for part in (lambda: policy_tables(aud, n), lambda: threat_baselines(model, n), lambda: review_queue(aud, 2 * n), lambda: adaptation(2 * n),
                  lambda: latency(aud, 10 * n), lambda: end_to_end(aud, total)):
         out += part(); print(f"... {time.time() - t0:.0f}s", flush=True)
     s = "\n".join(out); print(s)

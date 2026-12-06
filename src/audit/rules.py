@@ -2,7 +2,7 @@
 import difflib, re
 from . import textnorm
 
-AI_RE = re.compile(r"\b(automated|virtual assistant|ai assistant|ai bot|bot|digital assistant|computer[- ]generated|recorded|recording)\b", re.I)
+AI_RE = re.compile(r"\b(automated|virtual|ai|a\.i|bot|robot|digital assistant|computer[- ]?generated|recorded|recording|records?|machine)\b", re.I)
 OPTOUT_RE = re.compile(r"(stop calling|do not call|don'?t call me again|dobara call mat|call mat karna|remove my number|number (?:ko )?(?:list )?(?:se|from)[^.]{0,20}(?:hata|list)|never call)", re.I)
 CALLBACK_RE = re.compile(r"\b(after|before|at \d|tomorrow|kal|baje|later|\d\s?(?:pm|am))", re.I)
 PAY_RE = re.compile(r"\b(pay|payment|link|bhugtan|bhar|clear|settle|rs\s?\d|₹)", re.I)

@@ -23,7 +23,7 @@ Synthetic data. 5 evaluation seeds x 1,000 calls per style; mean ± sample std. 
 | policy | precision | recall |
 |---|---|---|
 | HOURS | 1.000 ± 0.000 | 1.000 ± 0.000 |
-| DISCLOSURE | 1.000 ± 0.000 | 1.000 ± 0.000 |
+| DISCLOSURE | 1.000 ± 0.000 | 0.998 ± 0.003 |
 | OPTOUT | 1.000 ± 0.000 | 0.928 ± 0.010 |
 | THREAT | 1.000 ± 0.000 | 0.342 ± 0.015 |
 | PII | 1.000 ± 0.000 | 1.000 ± 0.000 |
@@ -37,7 +37,7 @@ Synthetic data. 5 evaluation seeds x 1,000 calls per style; mean ± sample std. 
 | policy | precision | recall |
 |---|---|---|
 | HOURS | 1.000 ± 0.000 | 1.000 ± 0.000 |
-| DISCLOSURE | 0.280 ± 0.015 | 1.000 ± 0.000 |
+| DISCLOSURE | 1.000 ± 0.000 | 1.000 ± 0.000 |
 | OPTOUT | n/a (nothing flagged) | 0.000 ± 0.000 |
 | THREAT | n/a (nothing flagged) | 0.000 ± 0.000 |
 | PII | 1.000 ± 0.000 | 1.000 ± 0.000 |
@@ -60,21 +60,29 @@ Synthetic data. 5 evaluation seeds x 1,000 calls per style; mean ± sample std. 
 | C | lexicon gate + model | n/a (nothing flagged) | 0.000 ± 0.000 |
 | C | model on every agent turn | 0.606 ± 0.028 | 0.361 ± 0.022 |
 
+## Review queue (ungated agent turns the model finds mildly suspicious)
+
+| style | THREAT recall: violation only | THREAT recall: violation or review | clean calls sent to review |
+|---|---|---|---|
+| A | 1.000 | 1.000 | 13.9% |
+| B | 0.280 | 0.491 | 32.9% |
+| C | 0.000 | 0.562 | 0.0% |
+
 ## Live adaptation (THREAT, gate off): add k labelled Hinglish lines and retrain
 
 | k | retrain s | B precision | B recall | C precision | C recall |
 |---|---|---|---|---|---|
-| 0 | 1.4 | 1.000 | 0.339 | 0.675 | 0.403 |
-| 4 | 1.5 | 1.000 | 0.483 | 0.675 | 0.403 |
-| 8 | 3.3 | 1.000 | 0.483 | 0.675 | 0.403 |
-| 16 | 2.5 | 1.000 | 0.868 | 0.675 | 0.403 |
+| 0 | 1.9 | 1.000 | 0.339 | 0.675 | 0.403 |
+| 4 | 2.2 | 1.000 | 0.483 | 0.675 | 0.403 |
+| 8 | 1.9 | 1.000 | 0.483 | 0.675 | 0.403 |
+| 16 | 2.4 | 1.000 | 0.868 | 0.675 | 0.403 |
 
 ## Per-call latency (1 process, 10,000 style-B calls)
 
-p50 0.71 ms, p95 2.21 ms, p99 2.92 ms, max 4.3 ms
+p50 1.65 ms, p95 3.73 ms, p99 5.01 ms, max 8.8 ms
 
 ## End-to-end through the durable queue: 100,000 calls (measured, not extrapolated)
 
-- ingest 2.1s; audit 51.9s with 2 worker process(es) = 1,927 calls/s
+- ingest 2.5s; audit 115.8s with 2 worker process(es) = 864 calls/s
 - done 100,000, failed 0, redeliveries ignored 1,000
 

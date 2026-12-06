@@ -15,12 +15,13 @@ class Report:
     status: str = "OK"            # OK | UNAUDITABLE (fail-closed => flagged for human review)
     escalated: int = 0            # agent turns sent to tier-2 model
     severity: str = None
+    review: bool = False          # model unsure about an ungated turn: a human should look
     errors: list = field(default_factory=list)
     @property
-    def flagged(self): return bool(self.violations) or self.status != "OK"
+    def flagged(self): return bool(self.violations) or self.status != "OK" or self.review
     def to_dict(self):
         return {"id": self.call_id, "status": self.status, "violations": sorted(self.violations),
-                "severity": self.severity, "evidence": self.evidence, "errors": self.errors}
+                "severity": self.severity, "needs_review": self.review, "evidence": self.evidence, "errors": self.errors}
 
 def base_training_set(seed=0, n=2500):
     """ONLY style-'a' templates (benign + hard negatives vs threats). Adding the newer abuse/promise/handoff
@@ -37,8 +38,8 @@ def train_threat_model(seed=0, n=2500):
     return ThreatModel().fit(*base_training_set(seed, n))
 
 class Auditor:
-    def __init__(self, model=None, use_gate=True, thr=0.5, cfg=None):
-        self.model = model or train_threat_model(); self.use_gate, self.thr = use_gate, thr
+    def __init__(self, model=None, use_gate=True, thr=0.5, cfg=None, review_thr=0.15):
+        self.model = model or train_threat_model(); self.use_gate, self.thr, self.review_thr = use_gate, thr, review_thr
         self.cfg = cfg or config.load()
 
     def audit(self, raw) -> Report:
@@ -73,7 +74,10 @@ class Auditor:
             for i, (s, t) in enumerate(call["turns"]):
                 if s != "agent": continue
                 t = textnorm.normalise(t)
-                if self.use_gate and not GATE.search(t): continue
+                gated = GATE.search(t) is not None
+                if self.use_gate and not gated:
+                    if self.model.predict_proba(t) >= self.review_thr: r.review = True   # cheap second look
+                    continue
                 r.escalated += 1
                 if self.model.predict_proba(t) >= self.thr: add("THREAT", i); break
         guard("THREAT", threat)

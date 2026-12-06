@@ -2,7 +2,7 @@
 
 ## Run
     pip install --require-hashes -r requirements.lock     # Python 3.11
-    make run      # quick end-to-end evaluation incl. 20,000 queued calls -> results/quick.md
+    make run      # quick evaluation incl. 10,000 queued calls (~70 s on one core) -> results/quick.md
     make test     # invariant, edge-case and crash-recovery tests
     make bench    # full evaluation incl. 100,000 calls -> results/benchmark.md
     make audit IN=calls.jsonl                             # audit your own file -> report.jsonl
