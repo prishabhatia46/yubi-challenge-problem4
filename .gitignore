@@ -1,0 +1,6 @@
+__pycache__/
+.pytest_cache/
+*.db
+*.db-*
+report.jsonl
+results/quick.md

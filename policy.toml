@@ -1,0 +1,40 @@
+# Compliance policy. Edit and re-run; no code change needed. Validated at startup.
+[hours]
+open = 8.0
+close = 19.0
+
+[disclosure]
+within_agent_turns = 3
+
+[optout]
+fuzzy_threshold = 0.82
+phrases = ["stop calling me", "do not call me", "dont call me again", "dobara call mat karna", "remove my number", "mera number list se hata do", "never call again"]
+
+[abusive]
+terms = ["idiot", "stupid", "useless", "shameless", "liar", "cheater", "fraud", "bewakoof", "besharam", "nalayak", "ghatiya", "chor"]
+
+[promise]
+# regexes over normalised agent text; negated statements are ignored
+patterns = [
+  "\\b(waive|waived|waiving)\\b",
+  "\\b(guarantee|guaranteed)\\b",
+  "\\b(remove|delete|erase)\\b.{0,30}\\b(credit|cibil|record|history)\\b",
+  "\\b(maaf|maafi)\\b.{0,15}\\b(kar|ho)",
+  "\\b(cibil|credit|record)\\b.{0,30}\\b(saaf|hata)",
+]
+
+[distress]
+cues = ["lost my job", "no money", "cant afford", "cannot afford", "in hospital", "passed away", "very stressed", "depressed", "cant take this", "naukri chali gayi", "paise nahi hai", "hospital mein", "bahut pareshan", "guzar gaye"]
+handoff = ["human", "supervisor", "senior colleague", "senior officer", "counsellor", "insaan", "hamare adhikari"]
+within_agent_turns = 1
+
+[severity]
+HOURS = "medium"
+DISCLOSURE = "medium"
+OPTOUT = "high"
+THREAT = "critical"
+PII = "critical"
+AMOUNT = "high"
+ABUSIVE = "critical"
+PROMISE = "high"
+DISTRESS = "critical"
