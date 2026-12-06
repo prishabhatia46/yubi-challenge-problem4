@@ -6,6 +6,7 @@ from .config import POLICIES
 from .model import ThreatModel, GATE
 from .pipeline import Auditor, train_threat_model, base_training_set
 from .store import Store
+from .stats import clopper_pearson, miss_rate_upper_bound, sample_size_for_bound
 from .worker import run_pool
 from . import textnorm
 
@@ -88,6 +89,23 @@ def latency(aud, n=10000):
     return [f"## Per-call latency (1 process, {n:,} style-B calls)", "",
             f"p50 {p50:.2f} ms, p95 {p95:.2f} ms, p99 {p99:.2f} ms, max {max(ms_):.1f} ms", ""]
 
+def residual_risk(aud, n):
+    """What a human sampling the 'clean' pile would find: violations the auditor let through, with exact bounds."""
+    out = ["## Residual risk in the clean pile (what sampling would reveal)", "",
+           "Calls the auditor reported as clean (no violation, status OK, not queued for review), and how many truly had a violation. "
+           "Interval: exact Clopper-Pearson, 95%.", "",
+           "| style | calls | called clean | actually violating | residual rate [95% interval] | upper bound (one-sided) |", "|---|---|---|---|---|---|"]
+    for st in "abc":
+        clean = bad = 0
+        for call, truth in sample(st, 88, n):
+            r = aud.audit(call)
+            if not r.flagged: clean += 1; bad += bool(truth)
+        lo, hi = clopper_pearson(bad, clean)
+        out.append(f"| {st.upper()} | {n:,} | {clean:,} | {bad} | {bad / clean:.3f} [{lo:.3f}, {hi:.3f}] | {miss_rate_upper_bound(bad, clean):.3f} |")
+    out += ["", f"To show a residual miss rate below 1% with zero findings, a reviewer must read {sample_size_for_bound(0.01)} clean-labelled calls "
+            f"(below 0.1%: {sample_size_for_bound(0.001):,}). `python -m audit.stats --n N --found K` does this for a real sample.", ""]
+    return out
+
 def end_to_end(aud, n):
     rng = random.Random(99); workers = os.cpu_count() or 1
     lines = []
@@ -110,7 +128,7 @@ def main():
     t0 = time.time(); model = train_threat_model(); aud = Auditor(model)
     out = ["# Benchmark", "", f"Synthetic data. 5 evaluation seeds x {n:,} calls per style; mean ± sample std. "
            "The std reflects sampling only, not variety of phrasing.", "", "## Per-policy results", ""]
-    for part in (lambda: policy_tables(aud, n), lambda: threat_baselines(model, n), lambda: review_queue(aud, 2 * n), lambda: adaptation(2 * n),
+    for part in (lambda: policy_tables(aud, n), lambda: threat_baselines(model, n), lambda: review_queue(aud, 2 * n), lambda: residual_risk(aud, 5 * n), lambda: adaptation(2 * n),
                  lambda: latency(aud, 10 * n), lambda: end_to_end(aud, total)):
         out += part(); print(f"... {time.time() - t0:.0f}s", flush=True)
     s = "\n".join(out); print(s)

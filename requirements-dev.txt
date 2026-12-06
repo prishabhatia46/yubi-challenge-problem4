@@ -1,0 +1,2 @@
+hypothesis==6.170.29
+scipy==1.15.3

@@ -4,3 +4,4 @@ __pycache__/
 *.db-*
 report.jsonl
 results/quick.md
+.hypothesis/

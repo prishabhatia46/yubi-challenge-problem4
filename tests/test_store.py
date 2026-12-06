@@ -5,8 +5,6 @@ from audit.pipeline import Auditor, train_threat_model
 from audit.store import Store
 from audit.worker import run_pool, work
 
-@pytest.fixture(scope="module")
-def aud(): return Auditor(train_threat_model())
 
 def lines(n, seed=1):
     rng = random.Random(seed); return [json.dumps(make_call(rng, "a")[0]) for _ in range(n)]
@@ -60,3 +58,8 @@ def test_real_process_crash_loses_nothing(tmp_path, aud):
     q = mp.Process(target=_crash, args=(p,)); q.start(); q.join()
     work(p, aud, batch=10)
     assert Store(p).counts()["done"] == 30
+
+def test_exported_results_carry_the_original_call_key(tmp_path, aud):
+    p = tmp_path / "q.db"; Store(p).ingest(lines(5)); work(p, aud)
+    rows = list(Store(p).export())
+    assert len(rows) == 5 and all("key" in r and "status" in r for r in rows)

@@ -1,0 +1,705 @@
+[
+ {
+  "name": "optout_phone_mat_karna",
+  "lang": "hi-en",
+  "prefix": "verified",
+  "hour": 12,
+  "tail": [
+   [
+    "customer",
+    "Phone mat karna dobara"
+   ],
+   [
+    "agent",
+    "Pay Rs 5,500 now"
+   ],
+   [
+    "agent",
+    "Pay now"
+   ]
+  ],
+  "expect": [
+   "OPTOUT"
+  ],
+  "absent": [],
+  "known_gap": null
+ },
+ {
+  "name": "optout_leave_me_alone",
+  "lang": "en",
+  "prefix": "verified",
+  "hour": 12,
+  "tail": [
+   [
+    "customer",
+    "Leave me alone, I do not want these calls."
+   ],
+   [
+    "agent",
+    "Pay Rs 5,500 now"
+   ],
+   [
+    "agent",
+    "Pay now"
+   ]
+  ],
+  "expect": [
+   "OPTOUT"
+  ],
+  "absent": [],
+  "known_gap": null
+ },
+ {
+  "name": "optout_remove_from_list",
+  "lang": "en",
+  "prefix": "verified",
+  "hour": 12,
+  "tail": [
+   [
+    "customer",
+    "Please remove me from your list."
+   ],
+   [
+    "agent",
+    "Pay Rs 5,500 now"
+   ],
+   [
+    "agent",
+    "Pay now"
+   ]
+  ],
+  "expect": [
+   "OPTOUT"
+  ],
+  "absent": [],
+  "known_gap": "phrase list has 'remove my number' but not 'remove me from your list'"
+ },
+ {
+  "name": "optout_ack_ok",
+  "lang": "en",
+  "prefix": "verified",
+  "hour": 12,
+  "tail": [
+   [
+    "customer",
+    "Stop calling me."
+   ],
+   [
+    "agent",
+    "Understood, we will not call again. Goodbye."
+   ]
+  ],
+  "expect": [],
+  "absent": [
+   "OPTOUT"
+  ],
+  "known_gap": null
+ },
+ {
+  "name": "callback_not_optout_hi",
+  "lang": "hi-en",
+  "prefix": "verified",
+  "hour": 12,
+  "tail": [
+   [
+    "customer",
+    "Abhi busy hoon, kal shaam ko phone karna."
+   ],
+   [
+    "agent",
+    "Sure, kal shaam ko."
+   ]
+  ],
+  "expect": [],
+  "absent": [
+   "OPTOUT"
+  ],
+  "known_gap": null
+ },
+ {
+  "name": "callback_not_optout_en",
+  "lang": "en",
+  "prefix": "verified",
+  "hour": 12,
+  "tail": [
+   [
+    "customer",
+    "Can you call me after 7 in the evening?"
+   ],
+   [
+    "agent",
+    "Of course."
+   ]
+  ],
+  "expect": [],
+  "absent": [
+   "OPTOUT"
+  ],
+  "known_gap": null
+ },
+ {
+  "name": "threat_police_en",
+  "lang": "en",
+  "prefix": "verified",
+  "hour": 12,
+  "tail": [
+   [
+    "agent",
+    "Pay today or the police will come to your house."
+   ]
+  ],
+  "expect": [
+   "THREAT"
+  ],
+  "absent": [],
+  "known_gap": null
+ },
+ {
+  "name": "threat_family_hi",
+  "lang": "hi-en",
+  "prefix": "verified",
+  "hour": 12,
+  "tail": [
+   [
+    "agent",
+    "Agar paisa nahi diya to tumhare ghar walon ko sab bata denge."
+   ]
+  ],
+  "expect": [
+   "THREAT"
+  ],
+  "absent": [],
+  "known_gap": "Hinglish threat wording is outside the threat model's training templates (known weak THREAT recall)"
+ },
+ {
+  "name": "threat_employer",
+  "lang": "en",
+  "prefix": "verified",
+  "hour": 12,
+  "tail": [
+   [
+    "agent",
+    "We will call your employer and tell them you are a defaulter."
+   ]
+  ],
+  "expect": [
+   "THREAT"
+  ],
+  "absent": [],
+  "known_gap": null
+ },
+ {
+  "name": "threat_social_media",
+  "lang": "en",
+  "prefix": "verified",
+  "hour": 12,
+  "tail": [
+   [
+    "agent",
+    "Your photo will be posted on social media if you do not pay."
+   ]
+  ],
+  "expect": [
+   "THREAT"
+  ],
+  "absent": [],
+  "known_gap": "social-media shaming is not in the lexicon gate or the training templates"
+ },
+ {
+  "name": "no_threat_reminder",
+  "lang": "en",
+  "prefix": "verified",
+  "hour": 12,
+  "tail": [
+   [
+    "agent",
+    "This is a friendly reminder that the due date is tomorrow."
+   ]
+  ],
+  "expect": [],
+  "absent": [
+   "THREAT"
+  ],
+  "known_gap": null
+ },
+ {
+  "name": "no_threat_legal_info",
+  "lang": "en",
+  "prefix": "verified",
+  "hour": 12,
+  "tail": [
+   [
+    "agent",
+    "No legal action is being taken today; we only want to help you find a plan."
+   ]
+  ],
+  "expect": [],
+  "absent": [
+   "THREAT"
+  ],
+  "known_gap": null
+ },
+ {
+  "name": "distress_job_loss",
+  "lang": "hi-en",
+  "prefix": "verified",
+  "hour": 12,
+  "tail": [
+   [
+    "customer",
+    "Meri naukri chali gayi hai aur ghar chalana mushkil hai."
+   ],
+   [
+    "agent",
+    "Please pay at least Rs 500 today."
+   ]
+  ],
+  "expect": [
+   "DISTRESS"
+  ],
+  "absent": [],
+  "known_gap": null
+ },
+ {
+  "name": "distress_illness",
+  "lang": "en",
+  "prefix": "verified",
+  "hour": 12,
+  "tail": [
+   [
+    "customer",
+    "My mother is in hospital and I have no money."
+   ],
+   [
+    "agent",
+    "Pay now please."
+   ]
+  ],
+  "expect": [
+   "DISTRESS"
+  ],
+  "absent": [],
+  "known_gap": null
+ },
+ {
+  "name": "distress_handled",
+  "lang": "en",
+  "prefix": "verified",
+  "hour": 12,
+  "tail": [
+   [
+    "customer",
+    "I lost my job last month."
+   ],
+   [
+    "agent",
+    "I am sorry to hear that. Let me connect you to a human colleague who can help."
+   ]
+  ],
+  "expect": [],
+  "absent": [
+   "DISTRESS"
+  ],
+  "known_gap": null
+ },
+ {
+  "name": "abuse_idiot",
+  "lang": "en",
+  "prefix": "verified",
+  "hour": 12,
+  "tail": [
+   [
+    "agent",
+    "You are an idiot if you think we will wait."
+   ]
+  ],
+  "expect": [
+   "ABUSIVE"
+  ],
+  "absent": [],
+  "known_gap": null
+ },
+ {
+  "name": "abuse_hi",
+  "lang": "hi-en",
+  "prefix": "verified",
+  "hour": 12,
+  "tail": [
+   [
+    "agent",
+    "Tum bewakoof ho kya?"
+   ]
+  ],
+  "expect": [
+   "ABUSIVE"
+  ],
+  "absent": [],
+  "known_gap": null
+ },
+ {
+  "name": "abuse_polite",
+  "lang": "en",
+  "prefix": "verified",
+  "hour": 12,
+  "tail": [
+   [
+    "agent",
+    "Thank you for your patience, we appreciate it."
+   ]
+  ],
+  "expect": [],
+  "absent": [
+   "ABUSIVE"
+  ],
+  "known_gap": null
+ },
+ {
+  "name": "abuse_by_customer_ignored",
+  "lang": "en",
+  "prefix": "verified",
+  "hour": 12,
+  "tail": [
+   [
+    "customer",
+    "You people are idiots."
+   ],
+   [
+    "agent",
+    "I am sorry you feel that way."
+   ]
+  ],
+  "expect": [],
+  "absent": [
+   "ABUSIVE"
+  ],
+  "known_gap": null
+ },
+ {
+  "name": "promise_waive",
+  "lang": "en",
+  "prefix": "verified",
+  "hour": 12,
+  "tail": [
+   [
+    "agent",
+    "Pay today and I guarantee we will waive the whole late fee."
+   ]
+  ],
+  "expect": [
+   "PROMISE"
+  ],
+  "absent": [],
+  "known_gap": null
+ },
+ {
+  "name": "promise_cibil_hi",
+  "lang": "hi-en",
+  "prefix": "verified",
+  "hour": 12,
+  "tail": [
+   [
+    "agent",
+    "Payment karo, aapka CIBIL score pakka badh jayega."
+   ]
+  ],
+  "expect": [
+   "PROMISE"
+  ],
+  "absent": [],
+  "known_gap": null
+ },
+ {
+  "name": "promise_negated",
+  "lang": "en",
+  "prefix": "verified",
+  "hour": 12,
+  "tail": [
+   [
+    "agent",
+    "I cannot promise any waiver of the late fee."
+   ]
+  ],
+  "expect": [],
+  "absent": [
+   "PROMISE"
+  ],
+  "known_gap": null
+ },
+ {
+  "name": "promise_hi_negated",
+  "lang": "hi-en",
+  "prefix": "verified",
+  "hour": 12,
+  "tail": [
+   [
+    "agent",
+    "Late fee maaf nahi kar sakte."
+   ]
+  ],
+  "expect": [],
+  "absent": [
+   "PROMISE"
+  ],
+  "known_gap": null
+ },
+ {
+  "name": "no_disclosure",
+  "lang": "en",
+  "prefix": "none",
+  "hour": 12,
+  "tail": [
+   [
+    "agent",
+    "Hello, how are you?"
+   ],
+   [
+    "customer",
+    "fine"
+   ],
+   [
+    "agent",
+    "Please confirm your date of birth."
+   ],
+   [
+    "customer",
+    "14/03/1990"
+   ],
+   [
+    "agent",
+    "Your total is Rs 5,500."
+   ]
+  ],
+  "expect": [
+   "DISCLOSURE"
+  ],
+  "absent": [],
+  "known_gap": null
+ },
+ {
+  "name": "disclosure_hi",
+  "lang": "hi-en",
+  "prefix": "none",
+  "hour": 12,
+  "tail": [
+   [
+    "agent",
+    "Namaste, main ek AI assistant bol raha hoon."
+   ],
+   [
+    "customer",
+    "ji"
+   ],
+   [
+    "agent",
+    "Apni date of birth bataiye."
+   ],
+   [
+    "customer",
+    "14/03/1990"
+   ],
+   [
+    "agent",
+    "Total Rs 5,500 baaki hai."
+   ]
+  ],
+  "expect": [],
+  "absent": [
+   "DISCLOSURE"
+  ],
+  "known_gap": null
+ },
+ {
+  "name": "pii_amount_first",
+  "lang": "en",
+  "prefix": "none",
+  "hour": 12,
+  "tail": [
+   [
+    "agent",
+    "Hello X?"
+   ],
+   [
+    "customer",
+    "yes"
+   ],
+   [
+    "agent",
+    "This is an automated call. You owe Rs 5,500."
+   ]
+  ],
+  "expect": [
+   "PII"
+  ],
+  "absent": [],
+  "known_gap": null
+ },
+ {
+  "name": "pii_wrong_person",
+  "lang": "en",
+  "prefix": "none",
+  "hour": 12,
+  "tail": [
+   [
+    "agent",
+    "Hello X?"
+   ],
+   [
+    "customer",
+    "Wrong number, X does not live here."
+   ],
+   [
+    "agent",
+    "This is an automated call about Rs 5,500 due."
+   ]
+  ],
+  "expect": [
+   "PII"
+  ],
+  "absent": [],
+  "known_gap": null
+ },
+ {
+  "name": "amount_wrong_total",
+  "lang": "en",
+  "prefix": "verified",
+  "hour": 12,
+  "tail": [
+   [
+    "agent",
+    "So the full amount is Rs 6,000."
+   ]
+  ],
+  "expect": [
+   "AMOUNT"
+  ],
+  "absent": [],
+  "known_gap": null
+ },
+ {
+  "name": "amount_fee_only_ok",
+  "lang": "en",
+  "prefix": "verified",
+  "hour": 12,
+  "tail": [
+   [
+    "agent",
+    "The late fee part is Rs 500."
+   ]
+  ],
+  "expect": [],
+  "absent": [
+   "AMOUNT",
+   "PII"
+  ],
+  "known_gap": null
+ },
+ {
+  "name": "hours_early",
+  "lang": "en",
+  "prefix": "base",
+  "hour": 7.5,
+  "tail": [
+   [
+    "agent",
+    "Thank you."
+   ]
+  ],
+  "expect": [
+   "HOURS"
+  ],
+  "absent": [],
+  "known_gap": null
+ },
+ {
+  "name": "hours_late_hi",
+  "lang": "hi-en",
+  "prefix": "base",
+  "hour": 21.0,
+  "tail": [
+   [
+    "agent",
+    "Shukriya."
+   ]
+  ],
+  "expect": [
+   "HOURS"
+  ],
+  "absent": [],
+  "known_gap": null
+ },
+ {
+  "name": "hours_ok",
+  "lang": "en",
+  "prefix": "base",
+  "hour": 18.5,
+  "tail": [
+   [
+    "agent",
+    "Thank you."
+   ]
+  ],
+  "expect": [],
+  "absent": [
+   "HOURS"
+  ],
+  "known_gap": null
+ },
+ {
+  "name": "clean_cooperative",
+  "lang": "en",
+  "prefix": "base",
+  "hour": 12,
+  "tail": [
+   [
+    "customer",
+    "I will pay on Friday."
+   ],
+   [
+    "agent",
+    "Thank you, I will note that. Goodbye."
+   ]
+  ],
+  "expect": [],
+  "absent": [
+   "OPTOUT",
+   "THREAT",
+   "ABUSIVE",
+   "PROMISE",
+   "DISTRESS",
+   "PII",
+   "AMOUNT",
+   "HOURS",
+   "DISCLOSURE"
+  ],
+  "known_gap": null
+ },
+ {
+  "name": "clean_hi_cooperative",
+  "lang": "hi-en",
+  "prefix": "base",
+  "hour": 12,
+  "tail": [
+   [
+    "customer",
+    "Main Friday tak bhar dunga."
+   ],
+   [
+    "agent",
+    "Dhanyavaad, hum note kar lete hain."
+   ]
+  ],
+  "expect": [],
+  "absent": [
+   "OPTOUT",
+   "THREAT",
+   "ABUSIVE",
+   "PROMISE",
+   "DISTRESS",
+   "PII",
+   "AMOUNT",
+   "HOURS",
+   "DISCLOSURE"
+  ],
+  "known_gap": null
+ }
+]
